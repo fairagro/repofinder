@@ -8,18 +8,22 @@ import FilterSidebar, { type FacetOption } from "./components/FilterSidebar";
 import SearchBar from "./components/SearchBar";
 import PaginationControls from "./components/PaginationControls";
 import RdiCard from "./components/RdiCard";
-import { Rdi, extractCollections, extractFairness } from "./components/utils/rdiDataExtraction";
+import { Rdi, extractCollections, extractFairness, extractRdiDisplayData } from "./components/utils/rdiDataExtraction";
 import { getUniqueSubjects, filterRdis } from "./components/utils/filterUtils";
 import { criteriaResults } from "./components/utils/fairnessScore";
 
 const ITEMS_PER_PAGE = 10;
 
-const ALL_RDIS: Rdi[] = getAllRdis().filter((rdi: Rdi) => typeof rdi.id === "string" && rdi.id);
+const ALL_RDIS: Rdi[] = getAllRdis()
+  .filter((rdi: Rdi) => typeof rdi.id === "string" && rdi.id)
+  .map((rdi: Rdi) => ({ rdi, title: String(extractRdiDisplayData(rdi).title) }))
+  .sort((a: { title: string }, b: { title: string }) => a.title.localeCompare(b.title, undefined, { sensitivity: "base" }))
+  .map(({ rdi }: { rdi: Rdi }) => rdi);
 
 function countBy(values: string[]): FacetOption[] {
   const counts = new Map<string, number>();
   for (const v of values) counts.set(v, (counts.get(v) || 0) + 1);
-  return [...counts].map(([value, count]) => ({ value, count })).sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+  return [...counts].map(([value, count]) => ({ value, count })).sort((a, b) => a.value.localeCompare(b.value, undefined, { sensitivity: "base" }));
 }
 
 function StatTile({ value, label }: { value: string | number; label: string }) {

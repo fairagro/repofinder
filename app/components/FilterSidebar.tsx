@@ -1,4 +1,4 @@
-import { Box, Button, Checkbox, Chip, Divider, FormControlLabel, FormGroup, Typography } from "@mui/material";
+import { Box, Button, Checkbox, Divider, FormControlLabel, FormGroup, Typography } from "@mui/material";
 
 export interface FacetOption {
   value: string;
@@ -28,9 +28,9 @@ function FacetGroup({ title, options, selected, onToggle }: { title: string; opt
             sx={{ mr: 0, ".MuiFormControlLabel-label": { flex: 1, minWidth: 0 } }}
             control={<Checkbox checked={selected.includes(value)} onChange={() => onToggle(value)} size="small" />}
             label={
-              <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
-                <Typography variant="body2" noWrap title={value}>{value}</Typography>
-                <Chip label={count} size="small" variant="outlined" sx={{ height: 20, fontSize: "0.7rem" }} />
+              <Box sx={{ display: "flex", alignItems: "baseline", gap: 0.5, minWidth: 0 }} title={`${value} (${count})`}>
+                <Typography variant="body2" noWrap>{value}</Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ flexShrink: 0 }}>({count})</Typography>
               </Box>
             }
           />
