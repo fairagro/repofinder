@@ -13,3 +13,6 @@ tsconfig.tsbuildinfo
 .env*.local
 
 resources
+.devcontainer/devcontainer-lock.json
+.devcontainer/devcontainer.json
+.github/dependabot.yml
